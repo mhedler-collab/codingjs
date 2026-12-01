@@ -6,6 +6,23 @@
  */
 
 kategorie({
+  titel: "Basics",
+  ordner: "basics",
+  aufgaben: [
+    "plusZehn",
+    "verdopple",
+    "quadrat",
+    "minutenInSekunden",
+    "bruttoPreis",
+    "celsiusInFahrenheit",
+    "restAuf100",
+    "summeBis",
+    "summeArray",
+    "summeGeradeBis",
+  ],
+});
+
+kategorie({
   titel: "Warmup",
   ordner: "warmup",
   aufgaben: [
