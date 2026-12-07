@@ -13,6 +13,7 @@
   const ziel = document.getElementById("kategorien");
   const filterLeiste = document.getElementById("filter");
   const filterInfo = document.getElementById("filterinfo");
+  const sprungleiste = document.getElementById("sprungleiste");
   const parameter = new URLSearchParams(location.search);
   const nurKategorie = parameter.get("kategorie");
 
@@ -82,8 +83,16 @@
     }
   }
 
+  function element(tag, klasse, text) {
+    const e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
   function zeichneListe() {
     ziel.innerHTML = "";
+    sprungleiste.innerHTML = "";
     let anzahl = 0;
     let gesamt = 0;
 
@@ -98,68 +107,72 @@
       // Beim Filtern leere Kategorien ausblenden
       if (gewaehlt.size && sichtbar.length === 0) return;
 
-      const abschnitt = document.createElement("section");
-      abschnitt.className = "kategorie";
-      const ueberschrift = document.createElement("h2");
-      ueberschrift.textContent = k.titel;
-      abschnitt.appendChild(ueberschrift);
+      const geloest = aufgaben.filter(function (a) { return a && gespeichertGeloest(a.id); }).length;
+
+      // Sprungleiste
+      const sprung = element("a");
+      sprung.href = "#k-" + k.ordner;
+      sprung.appendChild(document.createTextNode(k.titel + " "));
+      sprung.appendChild(element("span", "zahl", String(gewaehlt.size ? sichtbar.length : aufgaben.length)));
+      sprungleiste.appendChild(sprung);
+
+      const abschnitt = element("section", "kategorie");
+      abschnitt.id = "k-" + k.ordner;
+      const kopf = element("div", "kategoriekopf");
+      kopf.appendChild(element("h2", "", k.titel));
+      if (aufgaben.length) {
+        kopf.appendChild(element("span", "fortschritt",
+          gewaehlt.size
+            ? sichtbar.length + " von " + aufgaben.length + " Aufgaben"
+            : aufgaben.length + " Aufgaben" + (geloest ? ", " + geloest + " gelöst" : "")));
+      }
+      if (k.beschreibung) kopf.appendChild(element("p", "kbeschreibung", k.beschreibung));
+      abschnitt.appendChild(kopf);
       ziel.appendChild(abschnitt);
 
       if (sichtbar.length === 0) {
-        const leer = document.createElement("p");
-        leer.className = "leer";
-        leer.textContent = "Noch keine Aufgaben.";
-        abschnitt.appendChild(leer);
+        abschnitt.appendChild(element("p", "leer", "Noch keine Aufgaben."));
         return;
       }
 
-      const liste = document.createElement("ol");
-      liste.className = "aufgabenliste";
+      const liste = element("ul", "kacheln");
       abschnitt.appendChild(liste);
 
       sichtbar.forEach(function (e) {
         const a = e.a;
-        const li = document.createElement("li");
         if (!a) {
-          li.textContent = e.id + " (Datei fehlt)";
-          li.className = "fehlt";
-          liste.appendChild(li);
+          liste.appendChild(element("li", "kachel fehlt", e.id + " (Datei fehlt)"));
           return;
         }
-        const link = document.createElement("a");
+        const li = element("li", "kachel" + (gespeichertGeloest(a.id) ? " geloest" : ""));
+        const link = element("a");
         link.href = "aufgabe.html?a=" + encodeURIComponent(a.id);
-        link.textContent = a.titel;
-        li.appendChild(link);
-        const fn = document.createElement("code");
-        fn.textContent = " " + a.funktion + "()";
-        li.appendChild(fn);
-        if (gespeichertGeloest(a.id)) {
-          const haken = document.createElement("span");
-          haken.className = "haken";
-          haken.textContent = " ✓";
-          haken.title = "In diesem Browser schon gelöst";
-          li.appendChild(haken);
-        }
-        const themen = document.createElement("span");
-        themen.className = "themen";
-        (a.themen || []).forEach(function (t) {
-          const marke = document.createElement("span");
-          marke.className = "marke" + (gewaehlt.has(t) ? " aktiv" : "");
-          marke.textContent = t;
-          themen.appendChild(marke);
+        link.appendChild(element("span", "ktitel", a.titel));
+        link.appendChild(element("span", "kfunktion", a.funktion + "()"));
+        const themen = element("span", "kthemen");
+        (a.themen || []).forEach(function (t, i) {
+          if (i > 0) themen.appendChild(document.createTextNode(" · "));
+          themen.appendChild(element("span", gewaehlt.has(t) ? "aktiv" : "", t));
         });
-        li.appendChild(themen);
+        link.appendChild(themen);
+        if (gespeichertGeloest(a.id)) {
+          const haken = element("span", "khaken", "✓");
+          haken.title = "In diesem Browser schon gelöst";
+          link.appendChild(haken);
+        }
+        li.appendChild(link);
         liste.appendChild(li);
       });
     });
 
     if (gewaehlt.size) {
-      filterInfo.hidden = false;
+      filterInfo.className = "filterinfo aktiv";
       filterInfo.textContent = anzahl === 0
         ? "Keine Aufgabe braucht alle gewählten Themen zusammen. Nehmen Sie ein Thema heraus."
         : anzahl + " von " + gesamt + " Aufgaben brauchen alle gewählten Themen.";
     } else {
-      filterInfo.hidden = true;
+      filterInfo.className = "filterinfo";
+      filterInfo.textContent = "Wählen Sie ein oder mehrere Themen: Es erscheinen nur Aufgaben, die alle davon brauchen.";
     }
   }
 })();
