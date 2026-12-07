@@ -251,3 +251,11 @@ button:disabled { opacity: 0.6; cursor: wait; }
 }
 
 .meldung { padding: 12px; background: var(--rot-hell); border-radius: 6px; }
+
+/* Impressum und Datenschutz */
+.rechtstext { max-width: 760px; }
+.rechtstext h1 { font-size: 1.6rem; margin: 8px 0 12px; }
+.rechtstext h2 { font-size: 1.1rem; margin: 22px 0 6px; }
+.rechtstext p { margin: 0 0 10px; }
+.rechtstext .stand { margin-top: 24px; color: var(--leise); font-size: 0.9rem; }
+.fuss .rechtliches { margin-top: 6px; }
