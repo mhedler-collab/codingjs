@@ -20,6 +20,7 @@ themenListe([
 
 kategorie({
   titel: "Basics",
+  beschreibung: "Einfache Rechnungen und erstes Aufaddieren mit Schleifen.",
   ordner: "basics",
   aufgaben: [
     "plusZehn",
@@ -37,6 +38,7 @@ kategorie({
 
 kategorie({
   titel: "Warmup",
+  beschreibung: "Bedingungen und Logik mit Zahlen und Wahrheitswerten.",
   ordner: "warmup",
   aufgaben: [
     "firstLast6",
@@ -62,6 +64,7 @@ kategorie({
 
 kategorie({
   titel: "Arrays",
+  beschreibung: "Arrays durchlaufen, auswerten und neue Arrays zurückgeben.",
   ordner: "arrays",
   aufgaben: [
     "nurZwischen",
@@ -79,6 +82,7 @@ kategorie({
 
 kategorie({
   titel: "Strings",
+  beschreibung: "Texte Zeichen für Zeichen untersuchen und zusammensetzen.",
   ordner: "strings",
   aufgaben: [
     "altPairs",
@@ -93,6 +97,7 @@ kategorie({
 
 kategorie({
   titel: "Advanced",
+  beschreibung: "Kniffligere Aufgaben zum Knobeln.",
   ordner: "advanced",
   aufgaben: [
     "last2",

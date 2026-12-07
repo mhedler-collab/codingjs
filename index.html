@@ -13,16 +13,22 @@
   </header>
 
   <main class="startseite">
-    <p class="einleitung">
-      Schreiben Sie die gesuchte Funktion und klicken Sie auf <strong>Prüfen</strong>.
-      Ihr Code wird sofort mit mehreren Testfällen aufgerufen, und Sie sehen, welche Rückgabewerte
-      stimmen. Die Seite dient nur Ihrer Selbstkontrolle: Es wird nichts abgegeben oder übertragen.
-    </p>
-    <section class="filterbereich" aria-label="Aufgaben nach Themen filtern">
-      <p class="filtertitel">Nach Themen filtern: Es erscheinen nur Aufgaben, die alle gewählten Themen brauchen.</p>
-      <div id="filter" class="filter"></div>
-      <p id="filterinfo" class="filterinfo" hidden></p>
+    <section class="einstieg">
+      <h1>Funktionen üben, sofort prüfen</h1>
+      <p>Aufgabe wählen, Funktion schreiben, <strong>Prüfen</strong> klicken: Ihr Code wird mit mehreren
+      Testfällen aufgerufen, und Sie sehen sofort, welche Rückgabewerte stimmen.</p>
     </section>
+
+    <section class="filterbereich" aria-label="Aufgaben nach Themen filtern">
+      <div class="filterkopf">
+        <span class="filtertitel">Themen</span>
+        <span id="filterinfo" class="filterinfo">Wählen Sie Themen, um nur passende Aufgaben zu sehen.</span>
+      </div>
+      <div id="filter" class="filter"></div>
+    </section>
+
+    <nav id="sprungleiste" class="sprungleiste" aria-label="Kategorien"></nav>
+
     <div id="kategorien"></div>
   </main>
 
