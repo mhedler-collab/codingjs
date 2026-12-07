@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Grünes Los",
   funktion: "greenTicket",
+  themen: ["Mehrfachverzweigung", "boolesche Operatoren"],
   parameter: ["a", "b", "c"],
   text: `
     <p>Auf einem grünen Los stehen drei ganze Zahlen. Sind alle drei verschieden, ist das Ergebnis 0.

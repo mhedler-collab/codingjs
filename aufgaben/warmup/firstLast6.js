@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Die 6 am Rand",
   funktion: "firstLast6",
+  themen: ["boolesche Operatoren", "Arrays"],
   parameter: ["zahlen"],
   text: `
     <p>Schreiben Sie eine Funktion <code>firstLast6()</code>, die ein Array mit Zahlen bekommt.

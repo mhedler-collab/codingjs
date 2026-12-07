@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Ohne ein bestimmtes Wort",
   funktion: "wordsWithout",
+  themen: ["if/else", "Schleifen", "Arrays"],
   parameter: ["woerter", "ziel"],
   eingabeUnveraendert: true,
   text: `

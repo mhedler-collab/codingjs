@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Aus 2, 3 wird 2, 0",
   funktion: "fix23",
+  themen: ["if/else", "boolesche Operatoren", "Arrays"],
   parameter: ["zahlen"],
   text: `
     <p>Schreiben Sie eine Funktion <code>fix23()</code>, die ein Array mit genau drei Zahlen bekommt.

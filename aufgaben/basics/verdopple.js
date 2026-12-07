@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Verdoppeln",
   funktion: "verdopple",
+  themen: ["Rechnen"],
   parameter: ["zahl"],
   text: `
     <p>Schreiben Sie eine Funktion <code>verdopple()</code>, die eine Zahl bekommt und das Doppelte der Zahl zurückgibt.</p>

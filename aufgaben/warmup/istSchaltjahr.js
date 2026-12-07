@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Schaltjahr",
   funktion: "istSchaltjahr",
+  themen: ["Mehrfachverzweigung", "boolesche Operatoren"],
   parameter: ["jahr"],
   text: `
     <p>Ein Jahr ist ein Schaltjahr, wenn es durch 4 teilbar ist. Ausnahme: Ist es auch durch 100

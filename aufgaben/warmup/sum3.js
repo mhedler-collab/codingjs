@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Summe von drei Zahlen",
   funktion: "sum3",
+  themen: ["Rechnen", "Arrays"],
   parameter: ["zahlen"],
   text: `
     <p>Schreiben Sie eine Funktion <code>sum3()</code>, die ein Array mit genau drei Zahlen bekommt

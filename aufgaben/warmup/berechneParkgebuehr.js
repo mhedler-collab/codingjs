@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Parkgebühr",
   funktion: "berechneParkgebuehr",
+  themen: ["Rechnen"],
   parameter: ["stunden"],
   text: `
     <p>Ein Parkhaus verlangt 2 € Grundgebühr und 1,50 € pro Stunde.</p>

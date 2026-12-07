@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Zwischen 1 und 10",
   funktion: "in1To10",
+  themen: ["if/else", "boolesche Operatoren"],
   parameter: ["n", "aussen"],
   text: `
     <p>Schreiben Sie eine Funktion <code>in1To10()</code>, die eine Zahl <code>n</code> und einen Wahrheitswert <code>aussen</code> bekommt.</p>

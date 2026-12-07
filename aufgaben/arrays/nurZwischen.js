@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Nur Werte aus einem Bereich",
   funktion: "nurZwischen",
+  themen: ["if/else", "boolesche Operatoren", "Schleifen", "Arrays"],
   parameter: ["werte", "untergrenze", "obergrenze"],
   text: `
     <p>Schreiben Sie eine Funktion <code>nurZwischen()</code>, die ein Array sowie eine Unter- und

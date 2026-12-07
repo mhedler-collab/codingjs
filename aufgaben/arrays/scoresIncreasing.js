@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Steigende Punkte",
   funktion: "scoresIncreasing",
+  themen: ["if/else", "Schleifen", "Arrays"],
   parameter: ["punkte"],
   text: `
     <p>Schreiben Sie eine Funktion <code>scoresIncreasing()</code>, die ein Array mit Punktzahlen bekommt. Sie gibt <code>true</code> zurück, wenn jede Punktzahl gleich oder größer als die vorherige ist, sonst <code>false</code>.</p>

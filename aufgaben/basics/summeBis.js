@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Summe bis n",
   funktion: "summeBis",
+  themen: ["Rechnen", "Schleifen"],
   parameter: ["n"],
   text: `
     <p>Schreiben Sie eine Funktion <code>summeBis()</code>, die eine ganze Zahl <code>n</code> bekommt und die Summe 1 + 2 + … + n zurückgibt.</p>

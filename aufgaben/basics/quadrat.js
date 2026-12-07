@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Quadrat",
   funktion: "quadrat",
+  themen: ["Rechnen"],
   parameter: ["zahl"],
   text: `
     <p>Schreiben Sie eine Funktion <code>quadrat()</code>, die eine Zahl bekommt und die Zahl mal sich selbst zurückgibt.</p>

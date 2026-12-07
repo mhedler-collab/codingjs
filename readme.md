@@ -25,6 +25,7 @@ durch Doppelklick auf `index.html`.
 aufgabe({
   titel: "Überschrift der Aufgabe",
   funktion: "meineFunktion",            // Name der gesuchten Funktion
+  themen: ["if/else", "Arrays"],        // Schlagwörter für den Filter (Liste in uebersicht.js)
   parameter: ["a", "b"],                // Parameter für den vorgegebenen Funktionskopf
   text: `<p>Aufgabentext (HTML erlaubt)</p>`,
   beispiele: 3,                         // optional: so viele Tests als Beispiel zeigen (Standard 3)
@@ -37,6 +38,10 @@ aufgabe({
 ```
 
 2. In `aufgaben/uebersicht.js` den Dateinamen ohne `.js` in die Liste der Kategorie eintragen.
+
+Neue Schlagwörter für den Themenfilter werden in `themenListe([...])` oben in
+`aufgaben/uebersicht.js` eingetragen. Der Filter zeigt nur Aufgaben, die alle gewählten
+Themen haben. Ein Link wie `index.html?themen=Arrays,Schleifen` öffnet die Seite schon gefiltert.
 
 Eine neue Kategorie ist ein weiterer `kategorie({ titel, ordner, aufgaben })`-Block in `aufgaben/uebersicht.js`.
 

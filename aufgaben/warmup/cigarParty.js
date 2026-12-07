@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Eichhörnchen-Party",
   funktion: "cigarParty",
+  themen: ["if/else", "boolesche Operatoren"],
   parameter: ["nuesse", "istWochenende"],
   text: `
     <p>Wenn Eichhörnchen eine Party feiern, essen sie Nüsse. Die Party ist gelungen, wenn es zwischen

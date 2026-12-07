@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Ohne Wörter einer Länge",
   funktion: "wordsWithoutList",
+  themen: ["if/else", "Schleifen", "Arrays", "Strings"],
   parameter: ["woerter", "laenge"],
   eingabeUnveraendert: true,
   text: `

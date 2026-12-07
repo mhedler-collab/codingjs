@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Summe ohne Teenager",
   funktion: "noTeenSum",
+  themen: ["Rechnen", "if/else", "boolesche Operatoren", "Hilfsfunktion"],
   parameter: ["a", "b", "c"],
   vorgabe: "function noTeenSum(a, b, c) {\n  \n}\n\nfunction fixTeen(n) {\n  \n}\n",
   text: `

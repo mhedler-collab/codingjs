@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Bruttopreis",
   funktion: "bruttoPreis",
+  themen: ["Rechnen"],
   parameter: ["netto"],
   text: `
     <p>Schreiben Sie eine Funktion <code>bruttoPreis()</code>, die einen Nettopreis bekommt und den Preis mit 19 % Mehrwertsteuer zurückgibt.</p>

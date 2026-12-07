@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Aufsteigend sortiert?",
   funktion: "inOrderEqual",
+  themen: ["if/else", "boolesche Operatoren"],
   parameter: ["a", "b", "c", "gleichErlaubt"],
   text: `
     <p>Schreiben Sie eine Funktion <code>inOrderEqual()</code>, die drei Zahlen <code>a</code>, <code>b</code>,

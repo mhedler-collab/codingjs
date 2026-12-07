@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Wecker",
   funktion: "alarmClock",
+  themen: ["Mehrfachverzweigung", "boolesche Operatoren"],
   parameter: ["tag", "urlaub"],
   text: `
     <p>Ein Wochentag ist als Zahl gegeben: 0 = Sonntag, 1 = Montag, 2 = Dienstag, … 6 = Samstag. Dazu kommt ein Wahrheitswert, ob gerade Urlaub ist.</p>

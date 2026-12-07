@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Minuten in Sekunden",
   funktion: "minutenInSekunden",
+  themen: ["Rechnen"],
   parameter: ["minuten"],
   text: `
     <p>Schreiben Sie eine Funktion <code>minutenInSekunden()</code>, die eine Anzahl Minuten bekommt und zurückgibt, wie viele Sekunden das sind.</p>
