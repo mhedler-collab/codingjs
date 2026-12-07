@@ -36,6 +36,14 @@ kategorie({
     "greenTicket",
     "berechneParkgebuehr",
     "istSchaltjahr",
+    "blueTicket",
+    "caughtSpeeding",
+    "dateFashion",
+    "sortaSum",
+    "alarmClock",
+    "in1To10",
+    "specialEleven",
+    "luckySum",
   ],
 });
 
@@ -44,17 +52,38 @@ kategorie({
   ordner: "arrays",
   aufgaben: [
     "nurZwischen",
+    "double23",
+    "has22",
+    "start1",
+    "sum28",
+    "commonEnd",
+    "scoresIncreasing",
+    "wordsFront",
+    "wordsWithout",
+    "wordsWithoutList",
   ],
 });
 
 kategorie({
   titel: "Strings",
   ordner: "strings",
-  aufgaben: [],
+  aufgaben: [
+    "altPairs",
+    "doubleX",
+    "frontTimes",
+    "doubleChar",
+    "countHi",
+    "catDog",
+    "endOther",
+  ],
 });
 
 kategorie({
   titel: "Advanced",
   ordner: "advanced",
-  aufgaben: [],
+  aufgaben: [
+    "last2",
+    "starOut",
+    "noTeenSum",
+  ],
 });
