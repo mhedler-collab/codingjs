@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Summe eines Arrays",
   funktion: "summeArray",
+  themen: ["Rechnen", "Schleifen", "Arrays"],
   parameter: ["zahlen"],
   text: `
     <p>Schreiben Sie eine Funktion <code>summeArray()</code>, die ein Array mit Zahlen bekommt und die Summe aller Werte im Array zurückgibt.</p>

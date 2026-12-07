@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Zu schnell gefahren",
   funktion: "caughtSpeeding",
+  themen: ["Mehrfachverzweigung"],
   parameter: ["tempo", "istGeburtstag"],
   text: `
     <p>Sie fahren etwas zu schnell und werden angehalten. Das Ergebnis ist eine Zahl: 0 = kein Strafzettel, 1 = kleiner Strafzettel, 2 = großer Strafzettel.</p>

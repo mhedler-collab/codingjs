@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Am Ende des anderen",
   funktion: "endOther",
+  themen: ["if/else", "boolesche Operatoren", "Strings"],
   parameter: ["a", "b"],
   text: `
     <p>Schreiben Sie eine Funktion <code>endOther()</code>, die zwei Texte bekommt. Sie gibt <code>true</code> zurück, wenn einer der beiden Texte ganz am Ende des anderen steht, sonst <code>false</code>. Groß- und Kleinschreibung spielt dabei keine Rolle.</p>

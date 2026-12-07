@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Anfang mehrmals",
   funktion: "frontTimes",
+  themen: ["if/else", "Schleifen", "Strings"],
   parameter: ["text", "n"],
   text: `
     <p>Der Anfang eines Textes sind seine ersten 3 Zeichen, oder der ganze Text, wenn er kürzer ist.</p>

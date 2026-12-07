@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Spielen die Eichhörnchen?",
   funktion: "squirrelPlay",
+  themen: ["if/else", "boolesche Operatoren"],
   parameter: ["temperatur", "istSommer"],
   text: `
     <p>Eichhörnchen spielen, wenn die Temperatur zwischen 60 und 90 Grad Fahrenheit liegt, einschließlich der Grenzen.

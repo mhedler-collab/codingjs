@@ -5,6 +5,19 @@
  * ist die Reihenfolge auf der Seite.
  */
 
+// Schlagwörter für den Filter auf der Startseite, in dieser Reihenfolge.
+// Jede Aufgabe nennt in "themen" die Schlagwörter, die ihre Lösung braucht.
+themenListe([
+  "Rechnen",
+  "if/else",
+  "Mehrfachverzweigung",
+  "boolesche Operatoren",
+  "Schleifen",
+  "Arrays",
+  "Strings",
+  "Hilfsfunktion",
+]);
+
 kategorie({
   titel: "Basics",
   ordner: "basics",

@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Die ersten n Wörter",
   funktion: "wordsFront",
+  themen: ["Schleifen", "Arrays"],
   parameter: ["woerter", "n"],
   eingabeUnveraendert: true,
   text: `

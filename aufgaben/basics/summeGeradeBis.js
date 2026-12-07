@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Summe der geraden Zahlen",
   funktion: "summeGeradeBis",
+  themen: ["if/else", "Schleifen"],
   parameter: ["n"],
   text: `
     <p>Schreiben Sie eine Funktion <code>summeGeradeBis()</code>, die eine ganze Zahl <code>n</code> bekommt und die Summe aller geraden Zahlen von 1 bis n zurückgibt.</p>

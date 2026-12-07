@@ -71,6 +71,34 @@ main { padding: 20px 24px; max-width: 1400px; margin: 0 auto; }
 .aufgabenliste code { color: var(--leise); }
 .aufgabenliste .fehlt { color: var(--rot); }
 .kategorie .leer { margin: 0; color: var(--leise); }
+
+.filterbereich {
+  margin: 4px 0 8px;
+  padding: 12px 14px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+}
+.filtertitel { margin: 0 0 8px; font-size: 0.9rem; color: var(--leise); }
+.filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter button { padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; }
+.filter button.thema.aktiv { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+.filter button.filter-zuruecksetzen { border-style: dashed; color: var(--leise); }
+.filterinfo { margin: 8px 0 0; font-size: 0.9rem; }
+.aufgabenliste .themen { margin-left: 8px; }
+.aufgabenliste .marke {
+  display: inline-block;
+  margin: 0 3px 2px 0;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--hintergrund);
+  border: 1px solid var(--rand);
+  color: var(--leise);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+.aufgabenliste .marke.aktiv { border-color: var(--akzent); color: var(--akzent); }
 .haken { color: var(--gruen); font-weight: 700; }
 
 /* Aufgabenseite: Text oben, darunter Editor und Ergebnisse nebeneinander */

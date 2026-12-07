@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Die letzten zwei Zeichen",
   funktion: "last2",
+  themen: ["if/else", "Schleifen", "Strings"],
   parameter: ["text"],
   text: `
     <p>Schreiben Sie eine Funktion <code>last2()</code>, die einen Text bekommt. Sie gibt zurück, wie oft die letzten zwei Zeichen des Textes weiter vorne im Text vorkommen. Das Vorkommen ganz am Ende zählt nicht mit.</p>

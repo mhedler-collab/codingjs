@@ -6,11 +6,17 @@
   "use strict";
 
   const kategorien = [];
+  const themen = [];
   const aufgabenNachId = {};
 
   // Wird von aufgaben/uebersicht.js aufgerufen.
   window.kategorie = function (daten) {
     kategorien.push(daten);
+  };
+
+  // Wird von aufgaben/uebersicht.js aufgerufen: alle Schlagwörter für den Filter.
+  window.themenListe = function (liste) {
+    themen.push.apply(themen, liste);
   };
 
   // Wird von jeder Aufgabendatei aufgerufen. Die Id ergibt sich aus dem Dateipfad,
@@ -60,7 +66,9 @@
 
   window.Aufgaben = {
     kategorien: kategorien,
+    themen: themen,
     alleIds: alleIds,
     ladeAufgaben: ladeAufgaben,
+    nachId: function (id) { return aufgabenNachId[id]; },
   };
 })();

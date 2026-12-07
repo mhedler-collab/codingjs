@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Zwei ergeben die dritte",
   funktion: "twoAsOne",
+  themen: ["boolesche Operatoren"],
   parameter: ["a", "b", "c"],
   text: `
     <p>Schreiben Sie eine Funktion <code>twoAsOne()</code>, die drei ganze Zahlen bekommt.

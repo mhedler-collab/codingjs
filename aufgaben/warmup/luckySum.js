@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Glückssumme",
   funktion: "luckySum",
+  themen: ["Rechnen", "Mehrfachverzweigung"],
   parameter: ["a", "b", "c"],
   text: `
     <p>Schreiben Sie eine Funktion <code>luckySum()</code>, die drei ganze Zahlen bekommt und ihre Summe zurückgibt.</p>

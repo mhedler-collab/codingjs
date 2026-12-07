@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Blaues Los",
   funktion: "blueTicket",
+  themen: ["Rechnen", "Mehrfachverzweigung", "boolesche Operatoren"],
   parameter: ["a", "b", "c"],
   text: `
     <p>Auf einem blauen Los stehen drei ganze Zahlen <code>a</code>, <code>b</code> und <code>c</code>. Daraus ergeben sich drei Paare: ab, bc und ac. Betrachten Sie jeweils die Summe der beiden Zahlen eines Paares.</p>

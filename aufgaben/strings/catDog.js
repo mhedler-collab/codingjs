@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Katze und Hund",
   funktion: "catDog",
+  themen: ["if/else", "Schleifen", "Strings"],
   parameter: ["text"],
   text: `
     <p>Schreiben Sie eine Funktion <code>catDog()</code>, die einen Text bekommt. Sie gibt <code>true</code> zurück, wenn <code>"cat"</code> und <code>"dog"</code> gleich oft darin vorkommen, sonst <code>false</code>.</p>

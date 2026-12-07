@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Celsius in Fahrenheit",
   funktion: "celsiusInFahrenheit",
+  themen: ["Rechnen"],
   parameter: ["celsius"],
   text: `
     <p>Schreiben Sie eine Funktion <code>celsiusInFahrenheit()</code>, die eine Temperatur in Grad Celsius bekommt und die Temperatur in Grad Fahrenheit zurückgibt.</p>

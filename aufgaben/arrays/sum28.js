@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Die Zweien ergeben 8",
   funktion: "sum28",
+  themen: ["if/else", "Schleifen", "Arrays"],
   parameter: ["zahlen"],
   text: `
     <p>Schreiben Sie eine Funktion <code>sum28()</code>, die ein Array mit Zahlen bekommt. Sie gibt <code>true</code> zurück, wenn die Summe aller Zweien im Array genau 8 ist, sonst <code>false</code>.</p>

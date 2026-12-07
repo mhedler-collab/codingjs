@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Sterne entfernen",
   funktion: "starOut",
+  themen: ["if/else", "boolesche Operatoren", "Schleifen", "Strings"],
   parameter: ["text"],
   text: `
     <p>Schreiben Sie eine Funktion <code>starOut()</code>, die einen Text bekommt und einen neuen Text zurückgibt. Darin fehlt jeder Stern (<code>*</code>) und auch das Zeichen direkt links und direkt rechts davon.</p>

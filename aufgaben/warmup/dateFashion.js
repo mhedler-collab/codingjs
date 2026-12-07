@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Tisch im Restaurant",
   funktion: "dateFashion",
+  themen: ["Mehrfachverzweigung", "boolesche Operatoren"],
   parameter: ["du", "begleitung"],
   text: `
     <p>Sie und Ihre Begleitung möchten einen Tisch in einem Restaurant. <code>du</code> ist, wie schick Ihre Kleidung ist, <code>begleitung</code> wie schick die Kleidung Ihrer Begleitung ist, jeweils von 0 bis 10.</p>

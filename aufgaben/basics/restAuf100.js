@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Rest bis 100",
   funktion: "restAuf100",
+  themen: ["Rechnen"],
   parameter: ["zahl"],
   text: `
     <p>Schreiben Sie eine Funktion <code>restAuf100()</code>, die eine Zahl bekommt und zurückgibt, wie viel bis 100 fehlt.</p>

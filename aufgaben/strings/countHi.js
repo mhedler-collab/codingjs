@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Wie oft hi?",
   funktion: "countHi",
+  themen: ["if/else", "boolesche Operatoren", "Schleifen", "Strings"],
   parameter: ["text"],
   text: `
     <p>Schreiben Sie eine Funktion <code>countHi()</code>, die einen Text bekommt und zurückgibt, wie oft <code>"hi"</code> darin vorkommt. Groß- und Kleinschreibung zählt: <code>"Hi"</code> ist kein <code>"hi"</code>.</p>

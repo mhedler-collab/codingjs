@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Fast eine Summe",
   funktion: "sortaSum",
+  themen: ["Rechnen", "if/else", "boolesche Operatoren"],
   parameter: ["a", "b"],
   text: `
     <p>Schreiben Sie eine Funktion <code>sortaSum()</code>, die zwei ganze Zahlen bekommt und ihre Summe zurückgibt.</p>

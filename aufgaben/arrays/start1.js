@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Beginnt mit 1",
   funktion: "start1",
+  themen: ["if/else", "boolesche Operatoren", "Arrays"],
   parameter: ["a", "b"],
   text: `
     <p>Schreiben Sie eine Funktion <code>start1()</code>, die zwei Arrays mit Zahlen bekommt. Die Arrays können beliebig lang sein, auch leer.</p>

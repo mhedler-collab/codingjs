@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Besondere Elf",
   funktion: "specialEleven",
+  themen: ["Rechnen", "boolesche Operatoren"],
   parameter: ["n"],
   text: `
     <p>Eine Zahl ist besonders, wenn sie ein Vielfaches von 11 ist oder um 1 größer als ein Vielfaches von 11.</p>

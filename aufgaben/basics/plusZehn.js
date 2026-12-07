@@ -1,6 +1,7 @@
 aufgabe({
   titel: "Plus zehn",
   funktion: "plusZehn",
+  themen: ["Rechnen"],
   parameter: ["zahl"],
   text: `
     <p>Schreiben Sie eine Funktion <code>plusZehn()</code>, die eine Zahl bekommt und die Zahl plus 10 zurückgibt.</p>
