@@ -124,7 +124,7 @@
         kopf.appendChild(element("span", "fortschritt",
           gewaehlt.size
             ? sichtbar.length + " von " + aufgaben.length + " Aufgaben"
-            : aufgaben.length + " Aufgaben" + (geloest ? ", " + geloest + " gelöst" : "")));
+            : aufgaben.length + (aufgaben.length === 1 ? " Aufgabe" : " Aufgaben") + (geloest ? ", " + geloest + " gelöst" : "")));
       }
       if (k.beschreibung) kopf.appendChild(element("p", "kbeschreibung", k.beschreibung));
       abschnitt.appendChild(kopf);
@@ -148,7 +148,7 @@
         const link = element("a");
         link.href = "aufgabe.html?a=" + encodeURIComponent(a.id);
         link.appendChild(element("span", "ktitel", a.titel));
-        link.appendChild(element("span", "kfunktion", a.funktion + "()"));
+        link.appendChild(element("span", "kfunktion", a.art === "konsole" ? "Konsolenausgabe" : a.funktion + "()"));
         const themen = element("span", "kthemen");
         (a.themen || []).forEach(function (t, i) {
           if (i > 0) themen.appendChild(document.createTextNode(" · "));

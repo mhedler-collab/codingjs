@@ -62,15 +62,29 @@
     $("kategoriename").textContent = kategorie.titel;
     $("titel").textContent = aufgabe.titel;
     $("text").innerHTML = aufgabe.text; // Aufgabentexte stammen aus dem Repository
-    $("funktionsname").textContent = aufgabe.funktion + "()";
+    const istKonsole = aufgabe.art === "konsole";
+    if (istKonsole) {
+      $("platzhalter").textContent = "Schreiben Sie Ihr Programm und klicken Sie auf Prüfen. " +
+        "Es wird mit verschiedenen Startwerten ausgeführt, und hier erscheint, ob die Konsolenausgabe jeweils stimmt.";
+    } else {
+      $("funktionsname").textContent = aufgabe.funktion + "()";
+    }
 
     // Beispiele
-    const anzahlBeispiele = aufgabe.beispiele === undefined ? 3 : aufgabe.beispiele;
+    const anzahlBeispiele = aufgabe.beispiele === undefined ? (aufgabe.art === "konsole" ? 2 : 3) : aufgabe.beispiele;
     const beispielListe = $("beispiele");
     aufgabe.tests.slice(0, anzahlBeispiele).forEach(function (t) {
       const li = document.createElement("li");
-      li.textContent = aufgabe.funktion + "(" + t.eingabe.map(function (w) { return Pruefer.format(w); }).join(", ") +
-        ") → " + Pruefer.format(t.erwartet);
+      if (istKonsole) {
+        const werte = Object.keys(t.startwerte || {}).map(function (n) {
+          return n + " = " + Pruefer.format(t.startwerte[n]);
+        }).join(", ");
+        li.textContent = (werte ? "Mit " + werte + ":\n" : "") + t.ausgabe.join("\n");
+        li.className = "konsolenbeispiel";
+      } else {
+        li.textContent = aufgabe.funktion + "(" + t.eingabe.map(function (w) { return Pruefer.format(w); }).join(", ") +
+          ") → " + Pruefer.format(t.erwartet);
+      }
       beispielListe.appendChild(li);
     });
     $("beispielbereich").hidden = anzahlBeispiele === 0;
@@ -144,7 +158,7 @@
     }
     if (antwort.fehler) {
       zusammenfassung.className = "fehler";
-      zusammenfassung.textContent = "Fehler im Code: " + antwort.fehler;
+      zusammenfassung.textContent = (antwort.ohneVorsatz ? "" : "Fehler im Code: ") + antwort.fehler;
       return;
     }
     if (antwort.fehlendeFunktion) {
@@ -157,11 +171,17 @@
     const ergebnisse = antwort.ergebnisse;
     const bestanden = ergebnisse.filter(function (e) { return e.ok; }).length;
     $("testtabelle").hidden = false;
+    $("kopf-aufruf").textContent = antwort.konsole ? "Startwerte" : "Aufruf";
+    $("kopf-erwartet").textContent = antwort.konsole ? "erwartete Ausgabe" : "erwartet";
+    $("kopf-erhalten").textContent = antwort.konsole ? "Ihre Ausgabe" : "erhalten";
 
     ergebnisse.forEach(function (e) {
       const zeile = document.createElement("tr");
       zeile.className = e.ok ? "ok" : "falsch";
-      [e.aufruf, e.erwartet, e.erhalten + (e.hinweis ? " (" + e.hinweis + ")" : ""), e.ok ? "✔" : "✘"]
+      const erhalten = antwort.konsole
+        ? (e.erhalten || "") + (e.hinweis ? "\n(" + e.hinweis + ")" : "")
+        : e.erhalten + (e.hinweis ? " (" + e.hinweis + ")" : "");
+      [e.aufruf, e.erwartet, erhalten, e.ok ? "✔" : "✘"]
         .forEach(function (inhalt, i) {
           const zelle = document.createElement("td");
           zelle.textContent = inhalt;
@@ -179,7 +199,12 @@
     } else {
       zusammenfassung.className = "teilweise";
       zusammenfassung.textContent = bestanden + " von " + ergebnisse.length + " Tests bestanden.";
-      if (ergebnisse.some(function (e) { return e.undefiniert; })) {
+      if (antwort.konsole && ergebnisse.some(function (e) { return e.laufzeitfehler; })) {
+        $("hinweis").textContent = "Ihr Programm bricht mit einem Fehler ab. Die Meldung steht in der Spalte „Ihre Ausgabe“.";
+      } else if (antwort.konsole) {
+        $("hinweis").textContent = "Vergleichen Sie Ihre Ausgabe Zeile für Zeile mit der erwarteten. " +
+          "Groß- und Kleinschreibung zählen. Rechnen Sie mit den Variablen statt mit festen Zahlen?";
+      } else if (ergebnisse.some(function (e) { return e.undefiniert; })) {
         $("hinweis").textContent = "Ihre Funktion liefert undefined. Gibt sie das Ergebnis wirklich zurück?";
       } else if (ergebnisse.some(function (e) { return e.hinweis; })) {
         $("hinweis").textContent = "Ihre Funktion verändert das übergebene Array. Das soll sie hier nicht.";
