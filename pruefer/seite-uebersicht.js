@@ -30,11 +30,6 @@
     k.aufgaben.forEach(function (name) { alleIds.push(k.ordner + "/" + name); });
   });
 
-  const blaetter = nurKategorie ? [] : Aufgaben.blaetter;
-  blaetter.forEach(function (b) {
-    b.aufgaben.forEach(function (name) { alleIds.push(b.ordner + "/" + name); });
-  });
-
   Aufgaben.ladeAufgaben(alleIds).then(function () {
     zeichneFilter();
     zeichneListe();
@@ -93,54 +88,6 @@
     if (klasse) e.className = klasse;
     if (text !== undefined) e.textContent = text;
     return e;
-  }
-
-  // Prüfseiten zu den Aufgabenblättern: ohne Themen, deshalb beim Filtern ausgeblendet.
-  function zeichneBlaetter() {
-    const bereich = document.getElementById("blaetter");
-    const ziel = document.getElementById("blattliste");
-    ziel.innerHTML = "";
-    bereich.hidden = blaetter.length === 0 || gewaehlt.size > 0;
-    if (bereich.hidden) return;
-
-    const sprung = element("a");
-    sprung.href = "#blaetter";
-    sprung.textContent = "Aufgabenblätter";
-    sprungleiste.appendChild(sprung);
-
-    blaetter.forEach(function (b) {
-      const abschnitt = element("section", "kategorie");
-      const ids = b.aufgaben.map(function (name) { return b.ordner + "/" + name; });
-      const geloest = ids.filter(gespeichertGeloest).length;
-      const kopf = element("div", "kategoriekopf");
-      kopf.appendChild(element("h3", "", b.titel));
-      kopf.appendChild(element("span", "fortschritt",
-        ids.length + (ids.length === 1 ? " Aufgabe" : " Aufgaben") + (geloest ? ", " + geloest + " gelöst" : "")));
-      abschnitt.appendChild(kopf);
-      const liste = element("ul", "kacheln");
-      abschnitt.appendChild(liste);
-      ids.forEach(function (id, i) {
-        const a = Aufgaben.nachId(id);
-        if (!a) {
-          liste.appendChild(element("li", "kachel fehlt", id + " (Datei fehlt)"));
-          return;
-        }
-        const li = element("li", "kachel" + (gespeichertGeloest(id) ? " geloest" : ""));
-        const link = element("a");
-        link.href = "pruefen.html?a=" + encodeURIComponent(id).replace(/%2F/g, "/");
-        link.appendChild(element("span", "ktitel", a.titel));
-        const nummer = (b.aufgaben[i].match(/\d+$/) || [])[0];
-        link.appendChild(element("span", "kfunktion", (nummer ? "Aufgabe " + nummer + " · " : "") + "Code einfügen"));
-        if (gespeichertGeloest(id)) {
-          const haken = element("span", "khaken", "✓");
-          haken.title = "In diesem Browser schon gelöst";
-          link.appendChild(haken);
-        }
-        li.appendChild(link);
-        liste.appendChild(li);
-      });
-      ziel.appendChild(abschnitt);
-    });
   }
 
   function zeichneListe() {
@@ -217,8 +164,6 @@
         liste.appendChild(li);
       });
     });
-
-    zeichneBlaetter();
 
     if (gewaehlt.size) {
       filterInfo.className = "filterinfo aktiv";

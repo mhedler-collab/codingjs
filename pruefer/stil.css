@@ -274,9 +274,6 @@ button:disabled { opacity: 0.6; cursor: wait; }
   font-size: 0.9rem;
 }
 
-/* Prüfseiten zu den Aufgabenblättern */
-.blaetter { margin-top: 40px; padding-top: 18px; border-top: 2px solid var(--rand); scroll-margin-top: 120px; }
-.blaetter .blaettertitel { margin: 0 0 4px; font-size: 1.3rem; }
-.blaetter .blaetterinfo { margin: 0 0 6px; color: var(--leise); font-size: 0.92rem; max-width: 52em; }
-.blaetter .kategorie { margin-top: 14px; }
-.blaetter .kategoriekopf h3 { margin: 0; font-size: 1.1rem; }
+/* Unauffälliger Link oben rechts (z. B. zu den Aufgabenblättern) */
+.navigation a.leiser-link { color: var(--leise); font-size: 0.9rem; }
+.navigation a.leiser-link:hover { color: var(--akzent); }
