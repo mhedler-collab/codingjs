@@ -25,6 +25,37 @@
 
   Aufgaben.ladeAufgaben(ids).then(zeichne);
 
+  function offenLaden(kapitel) {
+    try { return localStorage.getItem("offen:" + kapitel) === "ja"; } catch (e) { return false; }
+  }
+  function offenSpeichern(kapitel, offen) {
+    try {
+      if (offen) localStorage.setItem("offen:" + kapitel, "ja");
+      else localStorage.removeItem("offen:" + kapitel);
+    } catch (e) { /* egal */ }
+  }
+
+  // Ein Kapitel ist ein aufklappbarer Abschnitt. Im Kopf stehen Titel und Fortschritt.
+  // Ob es offen ist, merkt sich der Browser.
+  function neuesKapitel(kapitel) {
+    const abschnitt = element("details", "blattkapitel");
+    abschnitt.open = offenLaden(kapitel);
+    const kopf = element("summary");
+    kopf.appendChild(element("h2", "", kapitel || "Aufgabenblatt"));
+    const info = element("span", "fortschritt");
+    kopf.appendChild(info);
+    abschnitt.appendChild(kopf);
+    abschnitt.addEventListener("toggle", function () { offenSpeichern(kapitel, abschnitt.open); });
+    let gesamt = 0;
+    let geloest = 0;
+    abschnitt.zaehle = function (ids) {
+      gesamt += ids.length;
+      geloest += ids.filter(gespeichertGeloest).length;
+      info.textContent = gesamt + (gesamt === 1 ? " Aufgabe" : " Aufgaben") + (geloest ? ", " + geloest + " gelöst" : "");
+    };
+    return abschnitt;
+  }
+
   function zeichne() {
     const ziel = document.getElementById("blattliste");
     ziel.innerHTML = "";
@@ -37,11 +68,11 @@
     blaetter.forEach(function (b) {
       const kapitel = b.kapitel || b.titel || "";
       if (!kapitelAbschnitt || kapitel !== letztesKapitel) {
-        kapitelAbschnitt = element("section", "blattkapitel");
-        if (kapitel) kapitelAbschnitt.appendChild(element("h2", "", kapitel));
+        kapitelAbschnitt = neuesKapitel(kapitel);
         ziel.appendChild(kapitelAbschnitt);
         letztesKapitel = kapitel;
       }
+      kapitelAbschnitt.zaehle(b.aufgaben.map(function (name) { return b.ordner + "/" + name; }));
       const abschnitt = element("div", "kategorie");
       const ids = b.aufgaben.map(function (name) { return b.ordner + "/" + name; });
       const geloest = ids.filter(gespeichertGeloest).length;
