@@ -105,3 +105,18 @@ kategorie({
     "noTeenSum",
   ],
 });
+
+// Prüfseiten zu Aufgabenblättern im Skript (Moodle). Der Aufgabentext steht dort,
+// die Studierenden schreiben den Code im p5 Web Editor und fügen ihn auf der
+// Prüfseite ein. Diese Blätter stehen auf der Startseite unter den Kategorien.
+blatt({
+  titel: "Kapitel 4 · Selbstlernaufgaben",
+  ordner: "kapitel-04",
+  aufgaben: [
+    "aufgabe-1",
+    "aufgabe-2",
+    "aufgabe-3",
+    "aufgabe-4",
+    "aufgabe-5",
+  ],
+});

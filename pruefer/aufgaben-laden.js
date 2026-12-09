@@ -6,12 +6,18 @@
   "use strict";
 
   const kategorien = [];
+  const blaetter = [];
   const themen = [];
   const aufgabenNachId = {};
 
   // Wird von aufgaben/uebersicht.js aufgerufen.
   window.kategorie = function (daten) {
     kategorien.push(daten);
+  };
+
+  // Wird von aufgaben/uebersicht.js aufgerufen: Prüfseiten zu einem Moodle-Aufgabenblatt.
+  window.blatt = function (daten) {
+    blaetter.push(daten);
   };
 
   // Wird von aufgaben/uebersicht.js aufgerufen: alle Schlagwörter für den Filter.
@@ -66,6 +72,7 @@
 
   window.Aufgaben = {
     kategorien: kategorien,
+    blaetter: blaetter,
     themen: themen,
     alleIds: alleIds,
     ladeAufgaben: ladeAufgaben,

@@ -97,7 +97,9 @@ aufgabe({
 });
 ```
 
-Link fürs Aufgabenblatt: `pruefen.html?a=kapitel-04/aufgabe-3`. Die Erklärung auf der Seite
+Link fürs Aufgabenblatt: `pruefen.html?a=kapitel-04/aufgabe-3`. Damit die Prüfseiten auch auf der Startseite
+(Bereich „Zu den Aufgabenblättern“ unter den Kategorien) erscheinen, in `uebersicht.js` einen
+Block `blatt({ titel, ordner, aufgaben })` anlegen bzw. ergänzen. Die Erklärung auf der Seite
 (welche Variablen mit `let` angelegt sein müssen) wird aus den Startwerten erzeugt.
 Leere `setup()`/`draw()` aus dem p5-Sketch stören nicht, `print()` zählt wie `console.log`.
 
