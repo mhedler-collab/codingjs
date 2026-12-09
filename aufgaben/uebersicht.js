@@ -123,3 +123,31 @@ blatt({
     "aufgabe-5",
   ],
 });
+
+blatt({
+  kapitel: "Kapitel 5 · if-Anweisung",
+  rubrik: "Selbstlernaufgaben · Themenblock A: Bedingungen formulieren",
+  ordner: "kapitel-05",
+  aufgaben: ["a1", "a3", "a4", "a5"],
+});
+
+blatt({
+  kapitel: "Kapitel 5 · if-Anweisung",
+  rubrik: "Selbstlernaufgaben · Themenblock B: Die einfache if-Anweisung",
+  ordner: "kapitel-05",
+  aufgaben: ["b1", "b2", "b4", "b5"],
+});
+
+blatt({
+  kapitel: "Kapitel 5 · if-Anweisung",
+  rubrik: "Selbstlernaufgaben · Themenblock C: if und else",
+  ordner: "kapitel-05",
+  aufgaben: ["c1", "c2", "c3", "c4", "c5"],
+});
+
+blatt({
+  kapitel: "Kapitel 5 · if-Anweisung",
+  rubrik: "Selbstlernaufgaben · Themenblock D: Mehrere Fälle mit else if",
+  ordner: "kapitel-05",
+  aufgaben: ["d2", "d3", "d4", "d5"],
+});
