@@ -61,8 +61,9 @@
         const li = element("li", "kachel" + (gespeichertGeloest(id) ? " geloest" : ""));
         const link = element("a");
         link.href = "pruefen.html?a=" + encodeURIComponent(id).replace(/%2F/g, "/");
-        const nummer = (b.aufgaben[i].match(/\d+$/) || [])[0];
-        if (nummer) link.appendChild(element("span", "knummer", "Aufgabe " + nummer));
+        // "aufgabe-3" → Aufgabe 3, "a1" → Aufgabe A1
+        const nummer = (b.aufgaben[i].match(/([a-z]?\d+)$/i) || [])[1];
+        if (nummer) link.appendChild(element("span", "knummer", "Aufgabe " + nummer.toUpperCase()));
         link.appendChild(element("span", "ktitel", a.titel));
         if (gespeichertGeloest(id)) {
           const haken = element("span", "khaken", "✓");
