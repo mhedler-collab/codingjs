@@ -151,3 +151,17 @@ blatt({
   ordner: "kapitel-05",
   aufgaben: ["d2", "d3", "d4", "d5"],
 });
+
+blatt({
+  kapitel: "Kapitel 10 · Zweidimensionale Arrays",
+  rubrik: "Selbstlernaufgaben",
+  ordner: "kapitel-10",
+  aufgaben: [
+    "aufgabe-3",
+    "aufgabe-4",
+    "aufgabe-5",
+    "aufgabe-6",
+    "aufgabe-7",
+    "aufgabe-8",
+  ],
+});

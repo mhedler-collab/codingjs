@@ -73,10 +73,35 @@
     }
 
     // Ersetzt in "let name = …;" den Startwert. Liefert null, wenn die Zeile fehlt.
+    // Beginnt der Startwert mit [ oder {, reicht er bis zur passenden schließenden
+    // Klammer, auch über mehrere Zeilen (z. B. ein zweidimensionales Array).
     function setzeStartwert(code, name, wert) {
-      const muster = new RegExp("^(\\s*let\\s+" + name + "\\s*=\\s*)[^;\\n]*", "m");
-      if (!muster.test(code)) return null;
-      return code.replace(muster, function (_, anfang) { return anfang + format(wert); });
+      const muster = new RegExp("^\\s*let\\s+" + name + "\\s*=\\s*", "m");
+      const treffer = muster.exec(code);
+      if (!treffer) return null;
+      const anfang = treffer.index + treffer[0].length;
+      let ende = anfang;
+      if (code[anfang] === "[" || code[anfang] === "{") {
+        let tiefe = 0;
+        let zeichenkette = null;
+        for (; ende < code.length; ende++) {
+          const z = code[ende];
+          if (zeichenkette) {
+            if (z === "\\") ende++;
+            else if (z === zeichenkette) zeichenkette = null;
+          } else if (z === '"' || z === "'" || z === "`") {
+            zeichenkette = z;
+          } else if (z === "[" || z === "{") {
+            tiefe++;
+          } else if (z === "]" || z === "}") {
+            tiefe--;
+            if (tiefe === 0) { ende++; break; }
+          }
+        }
+      } else {
+        while (ende < code.length && code[ende] !== ";" && code[ende] !== "\n") ende++;
+      }
+      return code.slice(0, anfang) + format(wert) + code.slice(ende);
     }
 
     function pruefeKonsole(auftrag) {
