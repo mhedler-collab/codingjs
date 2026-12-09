@@ -32,12 +32,21 @@
       ziel.appendChild(element("p", "leer", "Noch keine Aufgabenblätter."));
       return;
     }
+    let kapitelAbschnitt = null;
+    let letztesKapitel = null;
     blaetter.forEach(function (b) {
-      const abschnitt = element("section", "kategorie");
+      const kapitel = b.kapitel || b.titel || "";
+      if (!kapitelAbschnitt || kapitel !== letztesKapitel) {
+        kapitelAbschnitt = element("section", "blattkapitel");
+        if (kapitel) kapitelAbschnitt.appendChild(element("h2", "", kapitel));
+        ziel.appendChild(kapitelAbschnitt);
+        letztesKapitel = kapitel;
+      }
+      const abschnitt = element("div", "kategorie");
       const ids = b.aufgaben.map(function (name) { return b.ordner + "/" + name; });
       const geloest = ids.filter(gespeichertGeloest).length;
       const kopf = element("div", "kategoriekopf");
-      kopf.appendChild(element("h2", "", b.titel));
+      if (b.rubrik) kopf.appendChild(element("h3", "", b.rubrik));
       kopf.appendChild(element("span", "fortschritt",
         ids.length + (ids.length === 1 ? " Aufgabe" : " Aufgaben") + (geloest ? ", " + geloest + " gelöst" : "")));
       abschnitt.appendChild(kopf);
@@ -52,9 +61,9 @@
         const li = element("li", "kachel" + (gespeichertGeloest(id) ? " geloest" : ""));
         const link = element("a");
         link.href = "pruefen.html?a=" + encodeURIComponent(id).replace(/%2F/g, "/");
-        link.appendChild(element("span", "ktitel", a.titel));
         const nummer = (b.aufgaben[i].match(/\d+$/) || [])[0];
-        link.appendChild(element("span", "kfunktion", (nummer ? "Aufgabe " + nummer + " · " : "") + "Code einfügen"));
+        if (nummer) link.appendChild(element("span", "knummer", "Aufgabe " + nummer));
+        link.appendChild(element("span", "ktitel", a.titel));
         if (gespeichertGeloest(id)) {
           const haken = element("span", "khaken", "✓");
           haken.title = "In diesem Browser schon gelöst";
@@ -63,7 +72,7 @@
         li.appendChild(link);
         liste.appendChild(li);
       });
-      ziel.appendChild(abschnitt);
+      kapitelAbschnitt.appendChild(abschnitt);
     });
   }
 })();

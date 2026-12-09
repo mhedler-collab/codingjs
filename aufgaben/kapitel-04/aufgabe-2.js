@@ -5,7 +5,7 @@
  */
 // Nur der Startwert in "let punkte = …" wird ersetzt, "punkte = 25;" bleibt.
 aufgabe({
-  quelle: "Kapitel 4 · Selbstlernaufgabe 2",
+  quelle: "Kapitel 4 · Selbstlernaufgaben Teil 1 · Aufgabe 2",
   titel: "Den Wert ändern",
   art: "konsole",
   tests: [

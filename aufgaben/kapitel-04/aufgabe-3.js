@@ -6,7 +6,7 @@
  * Diese Datei steht nicht in uebersicht.js und erscheint deshalb nicht auf der Startseite.
  */
 aufgabe({
-  quelle: "Kapitel 4 · Selbstlernaufgabe 3",
+  quelle: "Kapitel 4 · Selbstlernaufgaben Teil 1 · Aufgabe 3",
   titel: "Mit Variablen rechnen",
   art: "konsole",
   tests: [

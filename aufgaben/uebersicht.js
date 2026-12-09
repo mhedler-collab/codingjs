@@ -109,8 +109,11 @@ kategorie({
 // Prüfseiten zu Aufgabenblättern im Skript (Moodle). Der Aufgabentext steht dort,
 // die Studierenden schreiben den Code im p5 Web Editor und fügen ihn auf der
 // Prüfseite ein. Diese Blätter stehen auf der Startseite unter den Kategorien.
+// kapitel: Überschrift (Blätter mit gleichem Kapitel stehen darunter zusammen)
+// rubrik:  Zwischenüberschrift über den Kacheln, wie im Aufgabenblatt
 blatt({
-  titel: "Kapitel 4 · Selbstlernaufgaben",
+  kapitel: "Kapitel 4 · Variablen",
+  rubrik: "Selbstlernaufgaben · Teil 1: Variablen in der Konsole",
   ordner: "kapitel-04",
   aufgaben: [
     "aufgabe-1",
