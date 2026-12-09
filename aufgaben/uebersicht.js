@@ -8,6 +8,8 @@
 // Schlagwörter für den Filter auf der Startseite, in dieser Reihenfolge.
 // Jede Aufgabe nennt in "themen" die Schlagwörter, die ihre Lösung braucht.
 themenListe([
+  "Variablen",
+  "Ausgabe",
   "Rechnen",
   "if/else",
   "Mehrfachverzweigung",
@@ -17,6 +19,15 @@ themenListe([
   "Strings",
   "Hilfsfunktion",
 ]);
+
+kategorie({
+  titel: "Erste Schritte",
+  beschreibung: "Ohne eigene Funktionen: Variablen, Ausgaben, Bedingungen und Schleifen. Geprüft wird die Konsolenausgabe.",
+  ordner: "erste-schritte",
+  aufgaben: [
+    "rabatt",
+  ],
+});
 
 kategorie({
   titel: "Basics",

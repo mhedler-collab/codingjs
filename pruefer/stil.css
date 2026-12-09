@@ -259,3 +259,17 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .rechtstext p { margin: 0 0 10px; }
 .rechtstext .stand { margin-top: 24px; color: var(--leise); font-size: 0.9rem; }
 .fuss .rechtliches { margin-top: 6px; }
+
+/* Konsolenaufgaben: mehrzeilige Ausgaben in Beispielen und Testtabelle */
+.beispiele li.konsolenbeispiel { white-space: pre-wrap; padding: 4px 0; }
+.beispiele li.konsolenbeispiel + li.konsolenbeispiel { border-top: 1px dashed var(--rand); }
+.testtabelle .codezelle { white-space: pre-wrap; }
+.aufgabentext pre {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  background: var(--flaeche);
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}

@@ -1,6 +1,8 @@
 /*
  * Ausführungskomponente: führt den Code der Studierenden in einem Web Worker aus
  * und vergleicht die Rückgabewerte mit den erwarteten Ergebnissen einer Aufgabe.
+ * Bei Aufgaben der Art "konsole" vergleicht sie stattdessen die Konsolenausgabe,
+ * jeweils mit anderen Startwerten in den vorgegebenen let-Zeilen.
  * Sie kennt keine einzelnen Aufgaben. Alles Aufgabenspezifische kommt aus aufgaben/.
  */
 (function () {
@@ -57,6 +59,78 @@
       return a === b;
     }
 
+    // Zeile für den Vergleich vereinheitlichen: Leerzeichen am Rand weg, mehrere
+    // Leerzeichen zu einem, Zahlen in Normalform (2.50 und 2.5 gelten als gleich).
+    // Groß-/Kleinschreibung und Reihenfolge zählen.
+    function normiere(zeile) {
+      return String(zeile)
+        .trim()
+        .replace(/\s+/g, " ")
+        .replace(/-?\d+(?:[.,]\d+)?/g, function (zahl) {
+          const z = Number(zahl.replace(",", "."));
+          return Number.isFinite(z) ? String(Math.round(z * 1e9) / 1e9) : zahl;
+        });
+    }
+
+    // Ersetzt in "let name = …;" den Startwert. Liefert null, wenn die Zeile fehlt.
+    function setzeStartwert(code, name, wert) {
+      const muster = new RegExp("^(\\s*let\\s+" + name + "\\s*=\\s*)[^;\\n]*", "m");
+      if (!muster.test(code)) return null;
+      return code.replace(muster, function (_, anfang) { return anfang + format(wert); });
+    }
+
+    function pruefeKonsole(auftrag) {
+      const ergebnisse = [];
+      for (const test of auftrag.tests) {
+        const startwerte = test.startwerte || {};
+        const namen = Object.keys(startwerte);
+        const beschriftung = namen.length
+          ? namen.map(function (n) { return n + " = " + format(startwerte[n]); }).join(", ")
+          : "Programm";
+        const zeile = { aufruf: beschriftung, erwartet: test.ausgabe.join("\n") };
+
+        let code = auftrag.code;
+        const fehlend = [];
+        namen.forEach(function (n) {
+          const neu = setzeStartwert(code, n, startwerte[n]);
+          if (neu === null) fehlend.push(n);
+          else code = neu;
+        });
+        if (fehlend.length) {
+          return {
+            fehler: "Die vorgegebene Zeile „let " + fehlend[0] + " = …;“ fehlt. Lassen Sie die Zeilen mit den Startwerten stehen.",
+            ausgaben: [],
+            ohneVorsatz: true,
+          };
+        }
+
+        const ausgaben = [];
+        const merke = function () {
+          if (ausgaben.length < MAX_AUSGABEN) ausgaben.push(Array.prototype.map.call(arguments, formatKonsole).join(" "));
+        };
+        console.log = merke; console.info = merke; console.warn = merke; console.error = merke;
+        try {
+          new Function(code)();
+        } catch (fehler) {
+          if (fehler instanceof SyntaxError) return { fehler: String(fehler), ausgaben: [] };
+          ausgaben.push(String(fehler));
+          zeile.laufzeitfehler = true;
+        }
+
+        zeile.erhalten = ausgaben.join("\n");
+        const soll = test.ausgabe.map(normiere);
+        const ist = ausgaben.map(normiere);
+        zeile.ok = !zeile.laufzeitfehler && soll.length === ist.length &&
+          soll.every(function (z, i) { return z === ist[i]; });
+        if (!zeile.ok && !zeile.laufzeitfehler) {
+          if (ist.length === 0) zeile.hinweis = "keine Ausgabe";
+          else if (ist.length !== soll.length) zeile.hinweis = ist.length + " statt " + soll.length + " Zeilen";
+        }
+        ergebnisse.push(zeile);
+      }
+      return { ergebnisse: ergebnisse, ausgaben: [], konsole: true };
+    }
+
     function kopie(wert) {
       return JSON.parse(JSON.stringify(wert));
     }
@@ -75,6 +149,11 @@
       console.info = protokolliere;
       console.warn = protokolliere;
       console.error = protokolliere;
+
+      if (auftrag.art === "konsole") {
+        self.postMessage(pruefeKonsole(auftrag));
+        return;
+      }
 
       let funktion;
       try {
@@ -155,6 +234,7 @@
 
       worker.postMessage({
         code: code,
+        art: aufgabe.art || "funktion",
         funktion: aufgabe.funktion,
         tests: aufgabe.tests,
         eingabeUnveraendert: !!aufgabe.eingabeUnveraendert,

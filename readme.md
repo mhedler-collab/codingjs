@@ -53,6 +53,32 @@ beliebiger Startcode vorgeben.
 Zahlen werden mit einer kleinen Toleranz verglichen (z. B. `0.1 + 0.2` gilt als `0.3`),
 Arrays elementweise. Ein Text `"8"` ist nicht dasselbe wie die Zahl `8`.
 
+### Aufgaben mit Konsolenausgabe (Kategorie „Erste Schritte“)
+
+Für Aufgaben ohne eigene Funktion wird die Ausgabe mit `console.log` geprüft.
+Die Startwerte stehen als `let`-Zeilen in der Vorgabe. Für jeden Test ersetzt der
+Prüfer den Wert in der passenden `let`-Zeile und vergleicht danach die Ausgabe.
+
+```js
+aufgabe({
+  titel: "Rabatt an der Kasse",
+  art: "konsole",
+  themen: ["Variablen", "Ausgabe", "if/else"],
+  vorgabe: "let preis = 80;\nlet istMitglied = true;\n\n",
+  text: `<p>Aufgabentext</p>`,
+  beispiele: 2,                         // optional (Standard bei Konsolenaufgaben 2)
+  tests: [
+    { startwerte: { preis: 80, istMitglied: true }, ausgabe: ["Rabatt: 8 €", "Zu zahlen: 72 €"] },
+    { startwerte: { preis: 100, istMitglied: false }, ausgabe: ["Rabatt: 5 €", "Zu zahlen: 95 €"] },
+  ],
+});
+```
+
+Verglichen wird Zeile für Zeile. Leerzeichen am Rand und doppelte Leerzeichen zählen nicht,
+Groß- und Kleinschreibung und die Reihenfolge der Zeilen schon. Zahlen gelten als gleich,
+wenn sie denselben Wert haben (`2.50` = `2.5`). Fehlt eine der `let`-Zeilen, sagt der
+Prüfer das, statt Tests durchzuführen.
+
 ## Prüfung
 
 Der Code wird in einem Web Worker ausgeführt und nach 2 Sekunden abgebrochen
