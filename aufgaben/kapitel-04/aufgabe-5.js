@@ -5,7 +5,7 @@
  */
 // Geprüft wird der Endstand der Aufgabe, also mit der Zeile für hausnummer.
 aufgabe({
-  quelle: "Kapitel 4 · Selbstlernaufgabe 5",
+  quelle: "Kapitel 4 · Selbstlernaufgaben Teil 1 · Aufgabe 5",
   titel: "Zahl, Text oder Wahrheitswert?",
   art: "konsole",
   tests: [

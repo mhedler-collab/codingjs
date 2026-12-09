@@ -4,7 +4,7 @@
  *   pruefen.html?a=kapitel-04/aufgabe-1
  */
 aufgabe({
-  quelle: "Kapitel 4 · Selbstlernaufgabe 1",
+  quelle: "Kapitel 4 · Selbstlernaufgaben Teil 1 · Aufgabe 1",
   titel: "Eine Variable anlegen und ausgeben",
   art: "konsole",
   tests: [

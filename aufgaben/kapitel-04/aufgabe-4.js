@@ -4,7 +4,7 @@
  *   pruefen.html?a=kapitel-04/aufgabe-4
  */
 aufgabe({
-  quelle: "Kapitel 4 · Selbstlernaufgabe 4",
+  quelle: "Kapitel 4 · Selbstlernaufgaben Teil 1 · Aufgabe 4",
   titel: "Einen Wert schrittweise verändern",
   art: "konsole",
   tests: [

@@ -277,3 +277,10 @@ button:disabled { opacity: 0.6; cursor: wait; }
 /* Unauffälliger Link oben rechts (z. B. zu den Aufgabenblättern) */
 .navigation a.leiser-link { color: var(--leise); font-size: 0.9rem; }
 .navigation a.leiser-link:hover { color: var(--akzent); }
+
+/* Seite Aufgabenblätter */
+.blattkapitel { margin-top: 26px; }
+.blattkapitel > h2 { margin: 0 0 4px; font-size: 1.35rem; }
+.blattkapitel .kategorie { margin-top: 12px; }
+.blattkapitel .kategoriekopf h3 { margin: 0; font-size: 1.05rem; }
+.kachel .knummer { font-size: 0.8rem; font-weight: 700; color: var(--akzent); text-transform: uppercase; letter-spacing: 0.04em; }
