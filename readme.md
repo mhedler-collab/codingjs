@@ -79,6 +79,28 @@ Groß- und Kleinschreibung und die Reihenfolge der Zeilen schon. Zahlen gelten a
 wenn sie denselben Wert haben (`2.50` = `2.5`). Fehlt eine der `let`-Zeilen, sagt der
 Prüfer das, statt Tests durchzuführen.
 
+### Prüfseiten für Aufgaben aus dem Skript (Moodle-Aufgabenblatt)
+
+Für Aufgaben, deren Text im Moodle-Aufgabenblatt steht und die im p5 Web Editor bearbeitet
+werden, gibt es `pruefen.html`. Sie zeigt keinen Aufgabentext, nur ein Feld zum Einfügen des
+Codes und die Testtabelle. Die Prüfdatei liegt in einem Ordner, der **nicht** in
+`uebersicht.js` steht, z. B. `aufgaben/kapitel-04/aufgabe-3.js`:
+
+```js
+aufgabe({
+  quelle: "Kapitel 4 · Selbstlernaufgabe 3",   // Zeile über dem Titel
+  titel: "Mit Variablen rechnen",
+  art: "konsole",
+  tests: [
+    { startwerte: { breite: 8, hoehe: 5 }, ausgabe: ["Fläche: 40", "Umfang: 26"] },
+  ],
+});
+```
+
+Link fürs Aufgabenblatt: `pruefen.html?a=kapitel-04/aufgabe-3`. Die Erklärung auf der Seite
+(welche Variablen mit `let` angelegt sein müssen) wird aus den Startwerten erzeugt.
+Leere `setup()`/`draw()` aus dem p5-Sketch stören nicht, `print()` zählt wie `console.log`.
+
 ## Prüfung
 
 Der Code wird in einem Web Worker ausgeführt und nach 2 Sekunden abgebrochen

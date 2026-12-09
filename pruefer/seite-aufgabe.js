@@ -21,37 +21,57 @@
   }
 
   const id = new URLSearchParams(location.search).get("a");
-  const alle = Aufgaben.alleIds();
-  const position = alle.findIndex(function (e) { return e.id === id; });
 
-  if (position < 0) {
-    zeigeMeldung("Diese Aufgabe gibt es nicht. Zurück zur Übersicht und eine Aufgabe auswählen.");
-    return;
-  }
+  // Prüfseite (pruefen.html): nur Einfügefeld und Testtabelle, kein Aufgabentext.
+  // Der Text steht im Moodle-Aufgabenblatt, der Code wird im p5 Web Editor geschrieben.
+  const nurPruefen = document.body.dataset.modus === "pruefen";
 
-  // Navigation
-  function setzeLink(element, eintrag) {
-    if (eintrag) {
-      element.href = "aufgabe.html?a=" + encodeURIComponent(eintrag.id);
-    } else {
-      element.classList.add("deaktiviert");
-      element.removeAttribute("href");
-    }
-  }
-  setzeLink($("vorherige"), alle[position - 1]);
-  setzeLink($("naechste"), alle[position + 1]);
-  $("uebersicht").href = "index.html?kategorie=" + encodeURIComponent(alle[position].kategorie.ordner);
-
-  Aufgaben.ladeAufgaben([id]).then(function (liste) {
-    const aufgabe = liste[0];
-    if (!aufgabe) {
-      zeigeMeldung("Die Aufgabendatei aufgaben/" + id + ".js wurde nicht gefunden.");
+  if (nurPruefen) {
+    if (!id || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(id)) {
+      zeigeMeldung("Diese Prüfseite gibt es nicht. Bitte den Link aus dem Aufgabenblatt verwenden.");
       return;
     }
-    zeigeAufgabe(aufgabe, alle[position].kategorie);
-  });
+    Aufgaben.ladeAufgaben([id]).then(function (liste) {
+      if (!liste[0]) {
+        zeigeMeldung("Diese Prüfseite gibt es nicht. Bitte den Link aus dem Aufgabenblatt verwenden.");
+        return;
+      }
+      zeigeAufgabe(liste[0], null);
+    });
+  } else {
+    const alle = Aufgaben.alleIds();
+    const position = alle.findIndex(function (e) { return e.id === id; });
+
+    if (position < 0) {
+      zeigeMeldung("Diese Aufgabe gibt es nicht. Zurück zur Übersicht und eine Aufgabe auswählen.");
+      return;
+    }
+
+    // Navigation
+    const setzeLink = function (element, eintrag) {
+      if (eintrag) {
+        element.href = "aufgabe.html?a=" + encodeURIComponent(eintrag.id);
+      } else {
+        element.classList.add("deaktiviert");
+        element.removeAttribute("href");
+      }
+    };
+    setzeLink($("vorherige"), alle[position - 1]);
+    setzeLink($("naechste"), alle[position + 1]);
+    $("uebersicht").href = "index.html?kategorie=" + encodeURIComponent(alle[position].kategorie.ordner);
+
+    Aufgaben.ladeAufgaben([id]).then(function (liste) {
+      const aufgabe = liste[0];
+      if (!aufgabe) {
+        zeigeMeldung("Die Aufgabendatei aufgaben/" + id + ".js wurde nicht gefunden.");
+        return;
+      }
+      zeigeAufgabe(aufgabe, alle[position].kategorie);
+    });
+  }
 
   function startcode(aufgabe) {
+    if (nurPruefen) return "";
     if (aufgabe.vorgabe !== undefined) return aufgabe.vorgabe;
     const parameter = aufgabe.parameter || [];
     return "function " + aufgabe.funktion + "(" + parameter.join(", ") + ") {\n  \n}\n";
@@ -59,19 +79,23 @@
 
   function zeigeAufgabe(aufgabe, kategorie) {
     document.title = aufgabe.titel + " · SE1 Selbstkontrolle";
-    $("kategoriename").textContent = kategorie.titel;
+    $("kategoriename").textContent = kategorie ? kategorie.titel : (aufgabe.quelle || "Lösung prüfen");
     $("titel").textContent = aufgabe.titel;
-    $("text").innerHTML = aufgabe.text; // Aufgabentexte stammen aus dem Repository
+    if (nurPruefen) {
+      $("text").innerHTML = pruefText(aufgabe);
+    } else {
+      $("text").innerHTML = aufgabe.text; // Aufgabentexte stammen aus dem Repository
+    }
     const istKonsole = aufgabe.art === "konsole";
-    if (istKonsole) {
+    if (istKonsole && !nurPruefen) {
       $("platzhalter").textContent = "Schreiben Sie Ihr Programm und klicken Sie auf Prüfen. " +
         "Es wird mit verschiedenen Startwerten ausgeführt, und hier erscheint, ob die Konsolenausgabe jeweils stimmt.";
-    } else {
+    } else if (!istKonsole) {
       $("funktionsname").textContent = aufgabe.funktion + "()";
     }
 
     // Beispiele
-    const anzahlBeispiele = aufgabe.beispiele === undefined ? (aufgabe.art === "konsole" ? 2 : 3) : aufgabe.beispiele;
+    const anzahlBeispiele = nurPruefen ? 0 : aufgabe.beispiele === undefined ? (aufgabe.art === "konsole" ? 2 : 3) : aufgabe.beispiele;
     const beispielListe = $("beispiele");
     aufgabe.tests.slice(0, anzahlBeispiele).forEach(function (t) {
       const li = document.createElement("li");
@@ -109,15 +133,16 @@
     });
     // Leerer gespeicherter Code zählt nicht: dann wieder mit dem Funktionskopf starten.
     let gespeichert = laden(speicherSchluessel);
-    if (gespeichert !== null && gespeichert.trim() === "") gespeichert = null;
+    if (gespeichert !== null && gespeichert.trim() === "" && !nurPruefen) gespeichert = null;
     editor.setValue(gespeichert !== null ? gespeichert : startcode(aufgabe));
-    if (gespeichert === null && aufgabe.vorgabe === undefined) editor.setCursor({ line: 1, ch: 2 });
+    if (gespeichert === null && aufgabe.vorgabe === undefined && !nurPruefen) editor.setCursor({ line: 1, ch: 2 });
     editor.on("change", function () { speichern(speicherSchluessel, editor.getValue()); });
     editor.focus();
 
     $("pruefen").addEventListener("click", pruefen);
+    if (nurPruefen) $("zuruecksetzen").textContent = "Feld leeren";
     $("zuruecksetzen").addEventListener("click", function () {
-      if (!window.confirm("Ihren Code löschen und mit der Vorlage neu beginnen?")) return;
+      if (!window.confirm(nurPruefen ? "Den eingefügten Code löschen?" : "Ihren Code löschen und mit der Vorlage neu beginnen?")) return;
       entfernen(speicherSchluessel);
       editor.setValue(startcode(aufgabe));
       $("ergebnis").hidden = true;
@@ -136,6 +161,26 @@
         zeigeErgebnis(aufgabe, antwort);
       });
     }
+  }
+
+  // Erklärung auf der Prüfseite, aus den Variablennamen der Tests erzeugt.
+  function pruefText(aufgabe) {
+    const namen = [];
+    aufgabe.tests.forEach(function (t) {
+      Object.keys(t.startwerte || {}).forEach(function (n) {
+        if (namen.indexOf(n) < 0) namen.push(n);
+      });
+    });
+    let text = "<p>Kopieren Sie Ihren Code aus dem p5 Web Editor (Strg + A, Strg + C) in das Feld " +
+      "und klicken Sie auf <strong>Prüfen</strong>.</p>";
+    if (namen.length) {
+      const liste = namen.map(function (n) { return "<code>" + n + "</code>"; });
+      const aufzaehlung = liste.length === 1 ? liste[0]
+        : liste.slice(0, -1).join(", ") + " und " + liste[liste.length - 1];
+      text += "<p>Ihr Programm wird mehrmals ausgeführt, jedes Mal mit anderen Startwerten für " + aufzaehlung +
+        ". Die Variablen müssen deshalb genau so heißen wie in der Aufgabe und mit <code>let</code> angelegt werden.</p>";
+    }
+    return text;
   }
 
   function zeigeErgebnis(aufgabe, antwort) {

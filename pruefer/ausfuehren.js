@@ -98,7 +98,8 @@
         });
         if (fehlend.length) {
           return {
-            fehler: "Die vorgegebene Zeile „let " + fehlend[0] + " = …;“ fehlt. Lassen Sie die Zeilen mit den Startwerten stehen.",
+            fehler: "Die Zeile „let " + fehlend[0] + " = …;“ fehlt. Legen Sie die Variable " + fehlend[0] +
+              " mit let an, genau wie in der Aufgabe. Beim Prüfen werden dort andere Startwerte eingesetzt.",
             ausgaben: [],
             ohneVorsatz: true,
           };
@@ -110,7 +111,8 @@
         };
         console.log = merke; console.info = merke; console.warn = merke; console.error = merke;
         try {
-          new Function(code)();
+          // print() aus p5 verhält sich hier wie console.log.
+          new Function("print", code)(merke);
         } catch (fehler) {
           if (fehler instanceof SyntaxError) return { fehler: String(fehler), ausgaben: [] };
           ausgaben.push(String(fehler));
