@@ -8,8 +8,6 @@
 // Schlagwörter für den Filter auf der Startseite, in dieser Reihenfolge.
 // Jede Aufgabe nennt in "themen" die Schlagwörter, die ihre Lösung braucht.
 themenListe([
-  "Variablen",
-  "Ausgabe",
   "Rechnen",
   "if/else",
   "Mehrfachverzweigung",
@@ -19,15 +17,6 @@ themenListe([
   "Strings",
   "Hilfsfunktion",
 ]);
-
-kategorie({
-  titel: "Erste Schritte",
-  beschreibung: "Ohne eigene Funktionen: Variablen, Ausgaben, Bedingungen und Schleifen. Geprüft wird die Konsolenausgabe.",
-  ordner: "erste-schritte",
-  aufgaben: [
-    "rabatt",
-  ],
-});
 
 kategorie({
   titel: "Basics",
@@ -114,5 +103,20 @@ kategorie({
     "last2",
     "starOut",
     "noTeenSum",
+  ],
+});
+
+// Prüfseiten zu Aufgabenblättern im Skript (Moodle). Der Aufgabentext steht dort,
+// die Studierenden schreiben den Code im p5 Web Editor und fügen ihn auf der
+// Prüfseite ein. Diese Blätter stehen auf der Startseite unter den Kategorien.
+blatt({
+  titel: "Kapitel 4 · Selbstlernaufgaben",
+  ordner: "kapitel-04",
+  aufgaben: [
+    "aufgabe-1",
+    "aufgabe-2",
+    "aufgabe-3",
+    "aufgabe-4",
+    "aufgabe-5",
   ],
 });

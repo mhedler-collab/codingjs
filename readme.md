@@ -53,7 +53,7 @@ beliebiger Startcode vorgeben.
 Zahlen werden mit einer kleinen Toleranz verglichen (z. B. `0.1 + 0.2` gilt als `0.3`),
 Arrays elementweise. Ein Text `"8"` ist nicht dasselbe wie die Zahl `8`.
 
-### Aufgaben mit Konsolenausgabe (Kategorie „Erste Schritte“)
+### Aufgaben mit Konsolenausgabe
 
 Für Aufgaben ohne eigene Funktion wird die Ausgabe mit `console.log` geprüft.
 Die Startwerte stehen als `let`-Zeilen in der Vorgabe. Für jeden Test ersetzt der
@@ -63,7 +63,7 @@ Prüfer den Wert in der passenden `let`-Zeile und vergleicht danach die Ausgabe.
 aufgabe({
   titel: "Rabatt an der Kasse",
   art: "konsole",
-  themen: ["Variablen", "Ausgabe", "if/else"],
+  themen: ["Rechnen", "if/else"],
   vorgabe: "let preis = 80;\nlet istMitglied = true;\n\n",
   text: `<p>Aufgabentext</p>`,
   beispiele: 2,                         // optional (Standard bei Konsolenaufgaben 2)
@@ -97,7 +97,9 @@ aufgabe({
 });
 ```
 
-Link fürs Aufgabenblatt: `pruefen.html?a=kapitel-04/aufgabe-3`. Die Erklärung auf der Seite
+Link fürs Aufgabenblatt: `pruefen.html?a=kapitel-04/aufgabe-3`. Damit die Prüfseiten auch auf der Startseite
+(Bereich „Zu den Aufgabenblättern“ unter den Kategorien) erscheinen, in `uebersicht.js` einen
+Block `blatt({ titel, ordner, aufgaben })` anlegen bzw. ergänzen. Die Erklärung auf der Seite
 (welche Variablen mit `let` angelegt sein müssen) wird aus den Startwerten erzeugt.
 Leere `setup()`/`draw()` aus dem p5-Sketch stören nicht, `print()` zählt wie `console.log`.
 
