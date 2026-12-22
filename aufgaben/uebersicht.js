@@ -74,9 +74,6 @@ kategorie({
     "sum28",
     "commonEnd",
     "scoresIncreasing",
-    "wordsFront",
-    "wordsWithout",
-    "wordsWithoutList",
   ],
 });
 
@@ -92,6 +89,9 @@ kategorie({
     "countHi",
     "catDog",
     "endOther",
+    "wordsFront",
+    "wordsWithout",
+    "wordsWithoutList",
   ],
 });
 
