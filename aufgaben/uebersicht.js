@@ -165,3 +165,10 @@ blatt({
     "aufgabe-8",
   ],
 });
+
+blatt({
+  kapitel: "Kapitel 11 · Strings",
+  rubrik: "Selbstlernaufgaben",
+  ordner: "kapitel-11",
+  aufgaben: ["aufgabe-1", "aufgabe-5", "aufgabe-6", "aufgabe-7"],
+});
