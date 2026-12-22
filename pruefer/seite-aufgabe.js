@@ -90,7 +90,7 @@
     if (istKonsole && !nurPruefen) {
       $("platzhalter").textContent = "Schreiben Sie Ihr Programm und klicken Sie auf Prüfen. " +
         "Es wird mit verschiedenen Startwerten ausgeführt, und hier erscheint, ob die Konsolenausgabe jeweils stimmt.";
-    } else if (!istKonsole) {
+    } else if (!istKonsole && $("funktionsname")) {
       $("funktionsname").textContent = aufgabe.funktion + "()";
     }
 
@@ -173,6 +173,10 @@
     });
     let text = "<p>Kopieren Sie Ihren Code aus dem p5 Web Editor (Strg + A, Strg + C) in das Feld " +
       "und klicken Sie auf <strong>Prüfen</strong>.</p>";
+    if (aufgabe.art !== "konsole" && aufgabe.funktion) {
+      text += "<p>Ihre Funktion <code>" + aufgabe.funktion + "</code> wird mit mehreren Werten aufgerufen. " +
+        "Sie muss deshalb genau so heißen wie in der Aufgabe und das Ergebnis mit <code>return</code> zurückgeben.</p>";
+    }
     if (namen.length) {
       const liste = namen.map(function (n) { return "<code>" + n + "</code>"; });
       const aufzaehlung = liste.length === 1 ? liste[0]

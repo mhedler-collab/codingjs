@@ -185,9 +185,11 @@
       let funktion;
       try {
         const name = auftrag.funktion;
+        // print() aus p5 verhält sich auch hier wie console.log.
         funktion = new Function(
+          "print",
           auftrag.code + "\n;return typeof " + name + ' === "function" ? ' + name + " : undefined;"
-        )();
+        )(protokolliere);
       } catch (fehler) {
         self.postMessage({ fehler: String(fehler), ausgaben: ausgaben });
         return;
